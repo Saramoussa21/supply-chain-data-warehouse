@@ -12,7 +12,7 @@ If you already have a Docker PostgreSQL container running:
 docker start <your-postgres-container-name>
 
 # 2. Navigate to project directory
-cd "c:\Users\Sarah Moussa\Desktop\supply-chain-data-warehouse"
+cd "supply-chain-data-warehouse"
 
 # 3. Run the setup script with Docker connection
 .\scripts\setup_docker.ps1 -ContainerName "your-postgres-container-name"
@@ -21,7 +21,7 @@ cd "c:\Users\Sarah Moussa\Desktop\supply-chain-data-warehouse"
 ### Option 2: Local PostgreSQL Installation
 ```powershell
 # 1. Navigate to project directory
-cd "c:\Users\Sarah Moussa\Desktop\supply-chain-data-warehouse"
+cd "supply-chain-data-warehouse"
 
 # 2. Run automated setup script
 .\scripts\setup_postgres.ps1
@@ -33,7 +33,7 @@ cd "c:\Users\Sarah Moussa\Desktop\supply-chain-data-warehouse"
 docker run --name supply-chain-postgres -e POSTGRES_PASSWORD=postgres -p 5432:5432 -d postgres:15
 
 # 2. Navigate to project directory
-cd "c:\Users\Sarah Moussa\Desktop\supply-chain-data-warehouse"
+cd "supply-chain-data-warehouse"
 
 # 3. Run setup script
 .\scripts\setup_docker.ps1 -ContainerName "supply-chain-postgres"

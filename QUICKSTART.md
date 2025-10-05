@@ -9,17 +9,17 @@ This is the fastest way to get your Supply Chain Data Warehouse up and running!
 
 ### If you have PostgreSQL in Docker:
 ```powershell
-cd "c:\Users\Sarah Moussa\Desktop\supply-chain-data-warehouse"; .\scripts\setup_docker.ps1
+cd "supply-chain-data-warehouse"; .\scripts\setup_docker.ps1
 ```
 
 ### If you have local PostgreSQL:
 ```powershell
-cd "c:\Users\Sarah Moussa\Desktop\supply-chain-data-warehouse"; .\scripts\setup_postgres.ps1
+cd "supply-chain-data-warehouse"; .\scripts\setup_postgres.ps1
 ```
 
 ### If you need a new PostgreSQL container:
 ```powershell
-docker run --name supply-chain-postgres -e POSTGRES_PASSWORD=postgres -p 5432:5432 -d postgres:15; cd "c:\Users\Sarah Moussa\Desktop\supply-chain-data-warehouse"; .\scripts\setup_docker.ps1 -ContainerName "supply-chain-postgres"
+docker run --name supply-chain-postgres -e POSTGRES_PASSWORD=postgres -p 5432:5432 -d postgres:15; cd "Desktop\supply-chain-data-warehouse"; .\scripts\setup_docker.ps1 -ContainerName "supply-chain-postgres"
 ```
 
 ## What This Does 🔧
