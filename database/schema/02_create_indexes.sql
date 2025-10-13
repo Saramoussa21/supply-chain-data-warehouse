@@ -7,56 +7,26 @@
 -- INDEXES FOR BASIC QUERY REQUIREMENTS
 -- ============================================
 
--- 1. For "total quantity shipped for each product category"
--- Supports: GROUP BY category with SUM(quantity)
-CREATE INDEX idx_products_category ON Products(category);
-CREATE INDEX idx_shipments_product_quantity ON Shipments(product_id, quantity);
+-- === Dimension tables ===
+-- Already have PKs; add only if you frequently filter by these attributes:
+CREATE INDEX IF NOT EXISTS ix_products_category      ON Products(category);
+CREATE INDEX IF NOT EXISTS ix_suppliers_name         ON Suppliers(supplier_name);
+CREATE INDEX IF NOT EXISTS ix_warehouses_location    ON Warehouses(location);
 
--- 2. For "warehouses with most efficient shipping processes"
--- Supports: GROUP BY warehouse with AVG(shipping_time_days)
-CREATE INDEX idx_shipments_warehouse_efficiency ON Shipments(warehouse_id, shipping_time_days);
+-- Time dim already has UNIQUE(date_value). Good.
 
--- 3. For "total value of shipments for each supplier" 
--- Supports: JOIN Orders-Shipments, GROUP BY supplier with SUM(shipment_value)
-CREATE INDEX idx_orders_supplier ON Orders(supplier_id);
-CREATE INDEX idx_shipments_order_value ON Shipments(order_id, shipment_value);
+-- === Orders (FKs and common filters) ===
+CREATE INDEX IF NOT EXISTS ix_orders_product         ON Orders(product_id);
+CREATE INDEX IF NOT EXISTS ix_orders_supplier        ON Orders(supplier_id);
+CREATE INDEX IF NOT EXISTS ix_orders_date            ON Orders(order_date);
+CREATE INDEX IF NOT EXISTS ix_orders_status          ON Orders(status);
 
--- 4. For "top 5 products with highest shipment quantities"
--- Supports: GROUP BY product with SUM(quantity) ORDER BY quantity DESC
-CREATE INDEX idx_shipments_product_total ON Shipments(product_id, quantity);
+-- === Shipments (fact) ===
+-- FK/Join helpers:
+CREATE INDEX IF NOT EXISTS ix_shipments_order        ON Shipments(order_id);
+CREATE INDEX IF NOT EXISTS ix_shipments_product      ON Shipments(product_id);
+CREATE INDEX IF NOT EXISTS ix_shipments_warehouse    ON Shipments(warehouse_id);
 
--- 5. For "shipment value distribution by category"
--- Supports: JOIN Products-Shipments, GROUP BY category with shipment_value analysis
-CREATE INDEX idx_shipments_value_analysis ON Shipments(product_id, shipment_value);
-
--- ============================================
--- INDEXES FOR ADVANCED REQUIREMENTS
--- ============================================
-
--- For shipment update stored procedure performance
-CREATE INDEX idx_shipments_date_status ON Shipments(shipment_date, status);
-
--- For performance summary view (consolidated shipment/product data)
-CREATE INDEX idx_shipments_comprehensive ON Shipments(product_id, warehouse_id, shipment_date, quantity, shipping_time_days);
-
--- For year-over-year supplier trend analysis
-CREATE INDEX idx_orders_supplier_year ON Orders(supplier_id, order_date);
-
--- For audit trigger on Shipment_History table
-CREATE INDEX idx_shipment_history_lookup ON Shipment_History(shipment_id, change_date);
-
--- ============================================
--- TIME DIMENSION SUPPORT
--- ============================================
-
--- For date-based queries and time analysis
-CREATE INDEX idx_time_date ON Time(date_value);
-CREATE INDEX idx_orders_date ON Orders(order_date);
-CREATE INDEX idx_shipments_date ON Shipments(shipment_date);
-
--- ============================================
--- INDEX SUMMARY
--- ============================================
--- Total indexes: 12 focused indexes (vs 50+ in previous version)
--- Each index directly supports specific assignment requirements
--- No redundant or speculative indexes included
+-- Date access (range filters, recency):
+CREATE INDEX IF NOT EXISTS ix_shipments_ship_date    ON Shipments(shipment_date);
+CREATE INDEX IF NOT EXISTS ix_shipments_deliv_date   ON Shipments(delivery_date);
